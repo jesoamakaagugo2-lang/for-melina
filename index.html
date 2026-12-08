@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#26232a">
+  <title>Three Months, A Thousand Little Reasons</title>
+  <style>
+:root {
+  color-scheme: light;
+  --graphite: #26232a;
+  --ink: #2b252d;
+  --orchid: #684666;
+  --lilac: #e3d2e4;
+  --pearl: #f1e4f0;
+  --paper: #f3eef0;
+  --white: #fcf8fa;
+  --muted: #625661;
+  --display: "Arial Black", "Avenir Next", system-ui, sans-serif;
+  --body: system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--graphite); color: var(--ink); font-family: var(--body); }
+a { color: inherit; }
+button, input { font: inherit; }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+p { line-height: 1.65; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(calc(100% - 2.5rem), 74rem); margin-inline: auto; }
+.skip { position: fixed; z-index: 5; background: var(--pearl); color: var(--graphite); padding: .75rem; transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.mast { display: flex; align-items: center; justify-content: space-between; gap: .2rem 1rem; flex-wrap: wrap; padding-block: .55rem; color: var(--white); border-bottom: 1px solid #dfc8da43; }
+.monogram { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font: 800 .95rem var(--mono); text-decoration: none; white-space: nowrap; }
+.brand-mark { color: var(--pearl); font: 1.4rem/1 var(--body); }
+.language-switch { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .7rem; border: 1px solid var(--lilac); border-radius: 5px; color: var(--pearl); font-size: .84rem; font-weight: 750; text-decoration: none; }
+.language-switch:hover { background: var(--pearl); color: var(--ink); }
+.mast nav { display: flex; gap: .1rem clamp(.65rem, 2vw, 1.3rem); flex-wrap: wrap; }
+.mast nav a, .footer a { display: inline-flex; min-height: 44px; align-items: center; font-size: .82rem; text-decoration: none; }
+.mast nav a:hover, .footer a:hover { color: var(--pearl); text-decoration: underline; text-underline-offset: .25em; }
+.hero { display: grid; align-items: center; gap: 2.3rem; color: var(--white); padding-block: clamp(2.8rem, 7vw, 6.75rem); }
+.eyebrow { display: inline-block; font: 700 .79rem/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+.hero .eyebrow { color: var(--pearl); }
+.hero h1, .chapter h2 { font-family: var(--display); font-weight: 900; letter-spacing: -.075em; }
+.hero h1 { font-size: clamp(2.42rem, 9.1vw, 6.2rem); line-height: .94; margin-block: 1rem 1.25rem; }
+.hero h1 em, .chapter h2 em { font-style: normal; }
+.hero h1 em { color: var(--pearl); }
+.intro-copy { color: #ebe0e8; max-width: 43ch; margin-bottom: 1.45rem; font-size: 1rem; }
+.pill { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: .7rem 1.15rem; border: 1px solid transparent; border-radius: 5px; text-decoration: none; font-weight: 750; line-height: 1.25; transition: background-color .2s, color .2s; }
+.pill.filled { color: var(--white); background: var(--orchid); }
+.pill.filled:hover { background: var(--graphite); }
+.hero .pill.filled, .pill.light { color: var(--graphite); background: var(--pearl); }
+.hero .pill.filled:hover, .pill.light:hover { background: var(--white); }
+.pill.outline { background: transparent; border-color: currentColor; }
+.pill.outline:hover { color: var(--white); background: var(--graphite); }
+.hero-art { position: relative; isolation: isolate; min-width: 0; width: 100%; max-width: 34rem; aspect-ratio: 1.15; margin-inline: auto; overflow: hidden; display: grid; place-items: center; border: 1px solid #b899b3; border-radius: 10px; background-color: var(--orchid); background-image: linear-gradient(#e2c4db30 1px, transparent 1px), linear-gradient(90deg, #e2c4db30 1px, transparent 1px), radial-gradient(ellipse at 75% 22%, #96738f, transparent 70%); background-size: 1.4rem 1.4rem, 1.4rem 1.4rem, auto; }
+.hero-vinyl, .record { border-radius: 50%; background: repeating-radial-gradient(circle, #211e23 0 2px, #3c363e 2px 3px, #211e23 3px 6px); box-shadow: 0 10px 22px #1f17216b; }
+.hero-vinyl { position: absolute; width: 65%; aspect-ratio: 1; top: 14%; left: 30%; animation: sleeve-reveal .95s cubic-bezier(.22,.72,.22,1) both; }
+.hero-vinyl::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: conic-gradient(from 145deg, transparent, #dfc9dc4a 15%, transparent 25% 48%, #dfc9dc38 60%, transparent 71%); }
+.hero-vinyl::after { content: ""; position: absolute; inset: 34%; border: 1px solid #734e71; border-radius: inherit; background: radial-gradient(circle, var(--graphite) 0 5%, var(--lilac) 6% 42%, var(--orchid) 43% 45%, var(--lilac) 46%); }
+.art-spark { position: absolute; right: 6%; top: 4%; z-index: 2; color: var(--pearl); font-size: clamp(1.7rem, 5vw, 3.7rem); }
+.record-sleeve { position: absolute; top: 11%; left: 9%; width: 60%; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 6% 5%; color: var(--graphite); background: var(--lilac); border: 1px solid #f7edf5; box-shadow: 0 15px 26px #26232a7a; transform: rotate(-9deg); }
+.sleeve-caption { font: 800 clamp(.55rem, 1.7vw, .8rem)/1.3 var(--mono); letter-spacing: .095em; }
+.sleeve-caption span, .sleeve-title span { color: var(--orchid); }
+.sleeve-title { font: 900 clamp(1.65rem, 6vw, 4.2rem)/.85 var(--display); letter-spacing: -.09em; }
+.sleeve-wave { height: 20%; display: flex; gap: 4%; align-items: center; }
+.sleeve-wave i { width: 4%; border-radius: 8px; height: 45%; background: var(--orchid); }
+.sleeve-wave i:nth-child(3n) { height: 80%; }
+.sleeve-wave i:nth-child(4n) { height: 30%; }
+.sleeve-wave i:nth-child(5n) { height: 100%; }
+.chapter { padding-block: clamp(3.25rem, 7vw, 6.2rem); scroll-margin-top: .5rem; }
+.chapter-title { margin-bottom: 1.6rem; }
+.chapter h2 { font-size: clamp(2.05rem, 6.6vw, 4.6rem); line-height: .98; margin-top: .5rem; }
+.chapter h2 em { color: var(--orchid); }
+.reasons { background: var(--pearl); }
+.reason-grid { display: grid; gap: .8rem; align-items: start; }
+.reason { border: 1px solid var(--ink); background: var(--white); border-radius: 7px; box-shadow: 3px 3px 0 var(--graphite); }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.reason summary { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; align-items: center; min-height: 5.25rem; padding: .9rem 1rem; }
+.reason summary:hover { background: var(--paper); }
+.reason .eyebrow { color: var(--orchid); }
+.reason-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -.025em; }
+.reason-icon { grid-column: 2; grid-row: 1 / 3; width: 1.65rem; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--orchid); color: var(--white); font-size: 1.16rem; }
+.reason-icon::before { content: "+"; }
+.reason[open] .reason-icon::before { content: "−"; }
+.reason p { padding: 0 1rem 1rem; color: var(--muted); animation: appear .25s ease both; }
+.reason-extras {
+  margin-top: 1.5rem;
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--orchid);
+}
+.reason-extras h3 { font-size: 1.15rem; }
+.reason-extras ul { margin: .55rem 0 0; padding-left: 1.2rem; color: var(--muted); line-height: 1.6; }
+.reason-extras li + li { margin-top: .25rem; }
+.timeline { background: var(--paper); }
+.timeline ol { padding: 0 0 0 1.5rem; margin: .3rem 0 0 .45rem; border-left: 1px solid var(--orchid); list-style: none; }
+.timeline li { padding-bottom: 1.65rem; position: relative; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { position: absolute; content: ""; width: .75rem; height: .75rem; border: 2px solid var(--orchid); border-radius: 50%; background: var(--paper); top: .3rem; left: -1.91rem; }
+.timeline h3, .record-card h3, .surprise h3 { font-size: clamp(1.4rem, 4vw, 2.2rem); letter-spacing: -.05em; margin-block: .22rem .35rem; }
+.timeline li p, .record-card p { color: var(--muted); max-width: 53ch; }
+.timeline-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .65rem; margin-top: 1rem; align-items: start; }
+.timeline-video { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 1rem; border-radius: 5px; background: var(--graphite); }
+.timeline .timeline-afterthought { margin-top: .85rem; color: var(--orchid); font-style: italic; }
+.timeline-photos img { display: block; width: auto; height: auto; max-width: 100%; max-height: 23rem; border-radius: 5px; }
+.is-revealed { animation: rise .5s ease both; }
+.letter { background: var(--orchid); color: var(--white); }
+.letter h2 em { color: var(--pearl); }
+.letter-envelope { max-width: 42rem; }
+.letter-envelope summary { position: relative; display: block; width: fit-content; min-height: 44px; }
+.envelope { position: relative; display: block; isolation: isolate; width: clamp(7rem, 26vw, 11rem); aspect-ratio: 1.58; border-radius: 5px; background: #937593; box-shadow: 4px 5px 0 var(--graphite); perspective: 500px; }
+.envelope::before, .envelope::after, .fold { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.envelope::before { background: #b996b7; clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%); }
+.envelope::after { background: var(--lilac); clip-path: polygon(0 100%, 50% 40%, 100% 100%); }
+.fold { z-index: 1; background: #f2e4ef; clip-path: polygon(0 0, 100% 0, 50% 64%); transform-origin: top; transition: transform .5s ease; }
+.seal { position: absolute; z-index: 2; left: 50%; top: 60%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 20%; aspect-ratio: 1; border-radius: 50%; background: var(--pearl); color: var(--graphite); font-size: .75rem; transition: opacity .25s; }
+.letter-envelope[open] .fold { transform: rotateX(168deg); }
+.letter-envelope[open] .seal { opacity: 0; }
+.letter-butterflies {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 26%;
+  pointer-events: none;
+}
+.butterfly {
+  position: absolute;
+  width: 1.9rem;
+  height: 1.25rem;
+  opacity: 0;
+}
+.butterfly::before, .butterfly::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 53%;
+  height: 100%;
+  background: radial-gradient(ellipse at 72% 72%, #b793bd 10%, var(--pearl) 75%);
+  box-shadow: inset 0 0 0 1px #684666, 0 1px 4px #26232a70;
+}
+.butterfly::before {
+  left: 0;
+  border-radius: 70% 52% 22% 65% / 45% 68% 30% 62%;
+  transform-origin: right center;
+}
+.butterfly::after {
+  right: 0;
+  border-radius: 52% 70% 65% 22% / 68% 45% 62% 30%;
+  transform-origin: left center;
+}
+.butterfly:nth-child(1) { --drift: -2.65rem; --rise: -6rem; --tilt: -32deg; }
+.butterfly:nth-child(2) { --drift: 4.5rem; --rise: -7.6rem; --tilt: 26deg; --delay: .14s; }
+.butterfly:nth-child(3) { --drift: .9rem; --rise: -8.4rem; --tilt: 13deg; --delay: .27s; --size: .8; }
+.butterfly:nth-child(4) { --drift: 6.15rem; --rise: -4.8rem; --tilt: 35deg; --delay: .32s; --size: .76; }
+.butterfly:nth-child(5) { --drift: -1.8rem; --rise: -8.2rem; --tilt: -22deg; --delay: .43s; --size: .66; }
+.letter-envelope[open] .butterfly { animation: butterfly-flight 1.55s var(--delay, 0s) ease-out both; }
+.letter-envelope[open] .butterfly::before,
+.letter-envelope[open] .butterfly::after { animation: butterfly-flap .26s alternate 8 ease-in-out; }
+@keyframes butterfly-flight {
+  from { opacity: 0; transform: translate(-50%, 0) scale(.35); }
+  18% { opacity: 1; }
+  78% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--drift), var(--rise)) rotate(var(--tilt)) scale(var(--size, 1)); }
+}
+@keyframes butterfly-flap {
+  from { transform: rotateY(8deg); }
+  to { transform: rotateY(66deg); }
+}
+.letter-paper { margin-top: 1.4rem; padding: clamp(1.2rem, 5vw, 2.75rem); background: var(--white); color: var(--ink); border-radius: 8px; border-left: 6px solid var(--pearl); animation: rise .45s ease both; }
+.letter-paper h3 { font-size: 1.55rem; margin-bottom: .85rem; }
+.letter-paper p + p { margin-top: .9rem; }
+.letter-paper .signature { margin-top: 1.25rem; color: var(--orchid); font-weight: 750; }
+.soundtrack { background: var(--lilac); }
+.soundtrack .chapter-title { margin-bottom: .95rem; }
+.placeholder { color: var(--muted); font-style: italic; }
+.record-card { padding: 1.25rem; border: 1px solid #b8a1b6; border-radius: 8px; background: var(--white); display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; }
+.record-card > div:last-child { flex: 1 1 13rem; min-width: 0; }
+.record { flex: 0 0 auto; width: 5.2rem; aspect-ratio: 1; display: grid; place-items: center; }
+.record span { width: 44%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--pearl); color: var(--graphite); }
+audio { max-width: 100%; margin-top: .75rem; }
+.surprise { color: var(--white); }
+.surprise > .wrap { text-align: center; border: 1px solid #9a7996; border-radius: 10px; padding: clamp(1rem, 5vw, 3rem); background: #382d3b; }
+.surprise h2 em, .surprise .eyebrow { color: var(--pearl); }
+.surprise form, #gift { max-width: 31rem; margin-inline: auto; }
+.surprise label { display: block; margin-bottom: .85rem; line-height: 1.5; }
+.quiz-portrait { display: block; width: min(100%, 12rem); height: auto; margin: 0 auto 1rem; border-radius: 8px; }
+.answer-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
+.answer-row input { flex: 1 1 10rem; min-width: 0; padding: .7rem .85rem; border: 1px solid var(--lilac); background: var(--white); color: var(--ink); border-radius: 5px; }
+.answer-row input:focus-visible { outline-color: var(--pearl); }
+#feedback { margin-top: .75rem; color: var(--lilac); }
+#gift {
+  padding: clamp(1.5rem, 5vw, 2.75rem) 1rem;
+  background: radial-gradient(ellipse at top, var(--white), var(--lilac) 76%);
+  color: var(--ink);
+  border: 1px solid var(--pearl);
+  border-radius: 10px;
+  animation: rise .45s ease both;
+  scroll-margin-block: 1rem;
+}
+#gift .eyebrow { color: var(--orchid); }
+.celebration {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(13rem, 100%);
+  height: 6rem;
+  margin: 0 auto .75rem;
+  color: var(--orchid);
+}
+.celebration-heart {
+  display: grid;
+  place-items: center;
+  width: 4.6rem;
+  aspect-ratio: 1;
+  border: 1px solid #b899b3;
+  border-radius: 50%;
+  background: var(--pearl);
+  font-size: 2.1rem;
+  line-height: 1;
+  animation: celebrate .65s cubic-bezier(.18,.8,.25,1.15) both;
+}
+.celebration-spark {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: sparkle .8s .13s ease both;
+}
+.spark-left { left: 12%; top: 54%; --spark-x: 1.4rem; }
+.spark-right { right: 12%; top: 13%; --spark-x: -1.4rem; }
+.gift-stage {
+  display: grid;
+  place-items: center;
+  min-height: 8rem;
+  margin: .6rem auto 0;
+  padding: .4rem;
+}
+.gift-stage[data-position="top-left"] { place-items: start; }
+.gift-stage[data-position="bottom-right"] { place-items: end; }
+.gift-stage[data-position="top-right"] { place-items: start end; }
+#gift-link { max-width: 100%; }
+.footer { border-top: 1px solid #dfc8da43; padding-block: .6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; color: var(--white); }
+.footer > span { font-size: .92rem; }
+.footer > span span { color: var(--pearl); }
+.noscript { padding: 1rem; color: var(--white); text-align: center; }
+@keyframes celebrate {
+  from { opacity: 0; transform: scale(.48); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes sparkle {
+  from { opacity: 0; transform: translateX(var(--spark-x)) scale(.35); }
+  55% { opacity: 1; transform: scale(1.15); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes sleeve-reveal { from { transform: translateX(-22%) rotate(-24deg); } to { transform: none; } }
+@media (min-width: 42rem) {
+  .wrap { width: min(calc(100% - 5rem), 74rem); }
+  .hero { grid-template-columns: 1.1fr .9fr; gap: 2rem; }
+  .hero h1 { font-size: clamp(2.8rem, 7vw, 6.2rem); }
+  .reason-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .timeline-layout, .soundtrack-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 2rem; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+
+.music-toggle { background: transparent; cursor: pointer; font-family: inherit; }
+</style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="monogram" href="#top" aria-label="Ivy and Melina, back to the beginning"><span class="brand-mark" aria-hidden="true">✳</span> I + M</a>
+    <nav aria-label="Chapters">
+      <a href="#reasons">Reasons</a><a href="#timeline">Timeline</a><a href="#letter">Letter</a><a href="#soundtrack">Soundtrack</a><a href="#surprise">Surprise</a>
+    </nav>
+    <button type="button" class="language-switch music-toggle" id="music-toggle" data-on="Turn music on" data-off="Turn music off">Turn music off</button>
+    <audio id="background-music" preload="auto" src="media/cuando-te-mueras.mp3"></audio>
+    <a class="language-switch" id="language-switch" href="./es.html" lang="es" hreflang="es">Español</a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="welcome-title">
+      <div class="intro">
+        <p class="eyebrow">For Melina, with love</p>
+        <h1 id="welcome-title">Three Months,<br><em>A Thousand<br>Little Reasons.</em></h1>
+        <p class="intro-copy">Somewhere between the first month and this one, I started collecting little things I wanted to say to you. Here are a few of them, my love.</p>
+        <a class="pill filled" id="begin" data-default="Begin here" data-music="Begin with music" href="#reasons">Begin here</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-spark">✦</span>
+        <div class="hero-vinyl"></div>
+        <div class="record-sleeve">
+          <span class="sleeve-caption">IVY <span>&amp;</span> MELINA</span>
+          <span class="sleeve-title">Month<br>Three<span>.</span></span>
+          <div class="sleeve-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter reasons" id="reasons" aria-labelledby="reasons-title">
+      <div class="wrap">
+        <div class="chapter-title"><span class="eyebrow">What I see in you</span><h2 id="reasons-title">Three things I <em>love about you</em></h2></div>
+        <div class="reason-grid" id="reason-grid"></div>
+        <div class="reason-extras">
+          <h3>Extras, because I couldn’t resist</h3>
+          <ul id="reason-extras-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter timeline" id="timeline" aria-labelledby="timeline-title">
+      <div class="wrap timeline-layout">
+        <div class="chapter-title"><span class="eyebrow">How we got here</span><h2 id="timeline-title">Our little<br><em>timeline</em></h2></div>
+        <ol id="timeline-list"></ol>
+      </div>
+    </section>
+
+    <section class="chapter letter" id="letter" aria-labelledby="letter-title">
+      <div class="wrap">
+        <div class="chapter-title"><span class="eyebrow">A page for you</span><h2 id="letter-title">A letter for <em>month three</em></h2></div>
+        <details id="letter-envelope" class="letter-envelope">
+          <summary aria-label="Letter to Melina">
+            <span class="envelope mini-envelope" aria-hidden="true"><span class="fold"></span><span class="seal">♥</span></span>
+            <span class="letter-butterflies" aria-hidden="true">
+              <span class="butterfly"></span><span class="butterfly"></span><span class="butterfly"></span>
+              <span class="butterfly"></span><span class="butterfly"></span>
+            </span>
+          </summary>
+          <article class="letter-paper" aria-labelledby="letter-story-title">
+            <h3 id="letter-story-title"></h3><div id="letter-body"></div><p class="signature">With love,<br><span id="signature"></span></p>
+          </article>
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter soundtrack" id="soundtrack" aria-labelledby="soundtrack-title">
+      <div class="wrap soundtrack-layout">
+        <div class="chapter-title">
+          <span class="eyebrow">The songs between us</span><h2 id="soundtrack-title">Our <em>soundtrack</em></h2>
+        </div>
+        <div class="record-card">
+          <div class="record" aria-hidden="true"><span>♪</span></div>
+          <div><p class="eyebrow">The song you gave me</p><h3>Piel Canela</h3><p id="tribute"></p><audio id="cover" aria-label="Melina’s Piel Canela cover" controls preload="none" hidden></audio></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter surprise" id="surprise" aria-labelledby="surprise-title">
+      <div class="wrap">
+        <div class="chapter-title"><span class="eyebrow">Just one more thing</span><h2 id="surprise-title">A little <em>surprise</em></h2></div>
+        <form id="puzzle">
+          <label id="question" for="answer"></label>
+          <img id="quiz-portrait" class="quiz-portrait" src="media/quiz-portrait.webp" alt="" width="864" height="1536" loading="lazy">
+          <div class="answer-row"><input id="answer" type="text" autocomplete="off" required maxlength="160" placeholder="Your answer" aria-describedby="quiz-portrait feedback"><button class="pill light" type="submit">Unlock</button></div>
+          <p id="feedback" role="status" aria-live="polite"></p>
+        </form>
+        <article id="gift" tabindex="-1" aria-labelledby="gift-celebration gift-title" hidden>
+          <div class="celebration" aria-hidden="true">
+            <span class="celebration-heart">♥</span>
+            <span class="celebration-spark spark-left">✦</span>
+            <span class="celebration-spark spark-right">✧</span>
+          </div>
+          <p id="gift-celebration" class="eyebrow">You got it, my love!</p>
+          <h3 id="gift-title"></h3>
+          <div class="gift-stage" id="gift-stage" hidden>
+            <button class="pill filled" id="gift-link" type="button"></button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>For Melina, always. <span aria-hidden="true">♥</span></span><a href="#top">Back to the beginning</a></footer>
+  <noscript><p class="noscript">Enable JavaScript to open the notes, read the letter and unlock the surprise.</p></noscript>
+  <script>
+const content = {
+  reasons: [
+    {
+      "title": "The way your mind moves",
+      "note": "Your mind, the artist’s greatest asset. I admire how you see the world, and how you stay positive despite the many setbacks you face. Your mind speaks of depth, a depth I long to explore. I want to know what you think about when the world gets quiet, and what makes you see something differently the second time around. Sometimes I wish I could see a thing once through your eyes, just to know what you noticed that I walked right past."
+    },
+    {
+      "title": "The tenderness you carry",
+      "note": "I love your softness, and how it shows up in everything you do. You are so sweet and so loving. I keep thinking about the way you sang to me. You sat with your guitar and gave me a song in your own voice. I was so surprised, my love. I don’t think I knew what to say for a while. I wish you could have seen my face. I still think about that moment when I miss you."
+    },
+    {
+      "title": "Your breathtaking beauty",
+      "note": "Your breathtaking beauty, and those eyes that hold the seams of your beautiful soul. I could look at you for a long time, my love. I love watching your face when you’re about to laugh. Even from this far away, there are moments when I look at you and forget there’s a screen between us."
+    }
+  ],
+  extras: [
+    "I love that you have things you love.",
+    "I love how much you want to see the world.",
+    "I love that your plans don’t follow the capitalist script.",
+    "I love that one day you’ll pursue an art degree."
+  ],
+  timeline: [
+    { month: "Month one", title: "A cupcake and a candle", note: "You made my birthday one of the best I’ve ever had, my love. Even from so far away, you got a cupcake and a candle and sang to me on FaceTime. It was amazing. I wish I could have been there with you to share the cupcake." },
+    { month: "Month two", title: "A little closer", note: "You played your guitar and sang “Piel Canela” for me. I still think about how it felt to hear it in your voice.", video: { src: "media/piel-canela.mp4", label: "Melina singing Piel Canela" } },
+    {
+      month: "Month three",
+      title: "Two candles for us",
+      note: "You lit two candles for us on Día de las Velitas. Look how they turned out, my love. The wax melted together while both flames were still burning.",
+      afterthought: "The universe will favor us, my love. Our souls were meant to dance together, and the universe honors what is right.",
+      photos: [
+        { src: "media/velitas-together.webp", alt: "Two flames above red and cream candles whose wax has melted together", width: 1306, height: 1536 },
+        { src: "media/velitas-candles.webp", alt: "A wider view of the lit candles and pools of melted wax", width: 864, height: 1536 },
+      ],
+    },
+  ],
+  letter: {
+    title: "After the Butterflies Died",
+    paragraphs: [
+      "In a field like the Elysian Fields, where the heroes of the underworld rest, under everlasting sunshine and all the beauty that came with it, there lived a swarm of butterflies. Not just regular ones. These butterflies were filled with the magic of romance. They bubbled the air they swam through and tickled the grass with the tips of their wings. They gave that sweet feeling to whoever came by their field.",
+      "One day, a young lady came in search of them. She had fair skin, bright green eyes, and hair like sharp sand. She had been told in the world above that only the butterflies could cure her sickness, the sickness of sadness. So she ate as many as she could catch. Her sadness remained, and the butterflies were gone forever, all but a few.",
+      "On another day, a second young lady came, with the same green eyes and fair skin, but hair the color of a bland casket. She sought the magic of the butterflies to prove to herself that she was not tainted by whatever had fed her in her mother's womb, that nothing in her needed to change. So she ate the rest of the butterflies in that field, and alas, her skin peeled. From the sinew oozed rotten water and slime, the same that had filled her mother's womb.",
+      "The field, now barren of the magic of romance, was silent in agony and regret. It had opened its magic to the world, and only the worst had come seeking it.",
+      "The ground shed tears for forty days, and the everlasting sunlight dimmed into dusk. She mourned her magic, but she was hopeful. Hope had always been good to her.",
+      "While dusk overtook the entire paradise, hope ripped a tear in the sky, and from it emerged another young woman. This time her eyes were golden brown, her skin like caramel, and her hair like the branches of a weeping willow. She stepped out laughing and shook the dusk from her hair like water. She was beauty and elegance, playfulness and freedom, a goddess of all things perfect.",
+      "Then she knelt on the ground of the former paradise and wept, and the entire universe wept with her. In her was all the joy and beauty in the universe, and her tears called for restitution.",
+      "From her essence, new pupae were born, their magic glowing even brighter. And the ground, where her footsteps had fallen, kept a memory of her mesmerizing beauty.",
+      "The pupae grew slowly, and the field learned patience again. The dusk thinned into morning. One by one the pupae split open, and new butterflies climbed into the air, their wings brighter than any the field had ever known.",
+      "But these butterflies were wiser than the first. They were born from tears, and tears remember. They remembered the girl who ate them out of sadness, and the girl who ate them out of fear. So they made a promise to one another: magic that is taken is magic that dies. It would only ever be given.",
+      "The young woman stood in the grass as the swarm rose around her. They did not fly into her hands to be caught. They circled her, and then, one by one, they landed on her shoulders, in her hair, on her open palms. She had asked for nothing, and that was why they chose her.",
+      "\"Why did you cry for us?\" asked the oldest butterfly, the first to wake.",
+      "\"Because a place that gives so much should never be left empty,\" she said. \"And because I know what it is to be hungry for something sweet.\"",
+      "The field heard her, and it was quiet in a new way. This silence was not agony. It was the silence of being held.",
+      "The sun came back, but not the same everlasting sun. This one set at night and rose again at dawn, so the field would always have a morning to look forward to. And where the young woman slept, flowers grew in the shape of her footsteps, and the butterflies rested on them until daybreak.",
+      "The magic of romance was never meant to be eaten. It was meant to be tended. And now, at last, the field had someone to tend it, and someone it would tend in return.",
+    ],
+    signature: "Ivy",
+  },
+  soundtrack: {
+    playlistUrl: "https://music.youtube.com/playlist?list=PLJc6ZITiEkeA",
+    coverAudio: "",
+    tribute: "Some songs I remember by where I was when I first heard them. I think I will always remember this one by the way you sang it to me.",
+  },
+  surprise: {
+    question: "Who is this?",
+    photoAlt: "Close-up of a person with dark curls and winged eyeliner",
+    answers: ["Emolina"],
+    title: "I kept this for you.",
+    link: { url: "https://freecatgame.itch.io/pet-the-cat", label: "click for a surprise" },
+  },
+};
+
+
+const ui = {"reason":"Reason","showPlayer":"Show playlist player","hidePlayer":"Hide playlist player","playerTitle":"Our soundtrack on YouTube","invalidPlaylist":"[Check the playlist link in src/content.js.]","tryAgain":"Try again, my love."};
+const byId = (id) => document.getElementById(id);
+const languageSwitch = byId("language-switch");
+const alternatePage = new URL(languageSwitch.href);
+function updateLanguageLink() {
+  alternatePage.hash = window.location.hash;
+  languageSwitch.href = alternatePage.href;
+}
+updateLanguageLink();
+window.addEventListener("hashchange", updateLanguageLink);
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+content.reasons.forEach(({ title, note }, index) => {
+  const card = element("details", "", "reason");
+  const summary = element("summary");
+  const icon = element("span", "", "reason-icon");
+  icon.setAttribute("aria-hidden", "true");
+  summary.append(
+    element("span", `${ui.reason} ${index + 1}`, "eyebrow"),
+    element("span", title, "reason-title"),
+    icon,
+  );
+  card.append(summary, element("p", note));
+  byId("reason-grid").append(card);
+});
+
+byId("reason-extras-list").append(...content.extras.map((extra) => element("li", extra)));
+
+const timeline = byId("timeline-list");
+for (const entry of content.timeline) {
+  const item = element("li");
+  item.append(element("span", entry.month, "eyebrow"), element("h3", entry.title), element("p", entry.note));
+  if (entry.photos?.length) {
+    const gallery = element("div", "", "timeline-photos");
+    for (const { src, alt, width, height } of entry.photos) {
+      const image = element("img");
+      image.src = src;
+      image.alt = alt;
+      image.width = width;
+      image.height = height;
+      image.loading = "lazy";
+      gallery.append(image);
+    }
+    item.append(gallery);
+  }
+  if (entry.video) {
+    const video = element("video", "", "timeline-video");
+    video.src = entry.video.src;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", entry.video.label);
+    video.addEventListener("play", stopMusic);
+    item.append(video);
+  }
+  if (entry.afterthought) item.append(element("p", entry.afterthought, "timeline-afterthought"));
+  timeline.append(item);
+}
+
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-revealed");
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.12 });
+  for (const item of timeline.children) observer.observe(item);
+}
+
+byId("letter-story-title").textContent = content.letter.title;
+byId("letter-body").append(...content.letter.paragraphs.map((paragraph) => element("p", paragraph)));
+byId("signature").textContent = content.letter.signature;
+
+byId("tribute").textContent = content.soundtrack.tribute;
+if (content.soundtrack.coverAudio) {
+  const cover = byId("cover");
+  cover.src = content.soundtrack.coverAudio;
+  cover.hidden = false;
+}
+
+const music = byId("background-music");
+const toggle = byId("music-toggle");
+const tracks = [music.getAttribute("src"), "media/chachacha.mp3"];
+let track = 0;
+let enabled = true;
+const begin = byId("begin");
+let attempt = 0;
+
+function stopMusic() {
+  attempt++;
+  enabled = false;
+  begin.textContent = begin.dataset.default;
+  music.pause();
+  toggle.textContent = toggle.dataset.on;
+}
+
+async function startMusic() {
+  const current = ++attempt;
+  enabled = true;
+  begin.textContent = begin.dataset.default;
+  toggle.textContent = toggle.dataset.off;
+  try {
+    await music.play();
+  } catch (error) {
+    if (attempt !== current) return;
+    if (error.name === "NotAllowedError") begin.textContent = begin.dataset.music;
+    else stopMusic();
+  }
+}
+
+toggle.addEventListener("click", () => {
+  if (enabled) stopMusic();
+  else {
+    document.querySelectorAll("video").forEach(video => video.pause());
+    startMusic();
+  }
+  try { sessionStorage.setItem("soundtrack-muted", String(!enabled)); } catch {}
+});
+function playOnFirstInteraction(event) {
+  if (!enabled || !music.paused || event.target.closest("#music-toggle, video, audio")) return;
+  startMusic();
+}
+document.addEventListener("pointerup", playOnFirstInteraction, true);
+document.addEventListener("click", playOnFirstInteraction, true);
+music.addEventListener("ended", () => {
+  if (!enabled) return;
+  track = (track + 1) % tracks.length;
+  music.src = tracks[track];
+  startMusic();
+});
+let previouslyMuted = false;
+try { previouslyMuted = sessionStorage.getItem("soundtrack-muted") === "true"; } catch {}
+if (previouslyMuted) stopMusic();
+else startMusic();
+
+function normalizeAnswer(value) {
+  return value.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
+}
+
+const { surprise } = content;
+byId("question").textContent = surprise.question;
+byId("quiz-portrait").alt = surprise.photoAlt;
+byId("gift-title").textContent = surprise.title;
+const gift = byId("gift");
+if (surprise.link?.url && surprise.link?.label) {
+  const stage = byId("gift-stage");
+  const button = byId("gift-link");
+  button.textContent = surprise.link.label;
+  stage.hidden = false;
+
+  const dodgePositions = ["top-left", "bottom-right", "top-right"];
+  let dodges = 0;
+  button.addEventListener("click", () => {
+    if (dodges < dodgePositions.length) {
+      stage.dataset.position = dodgePositions[dodges];
+      dodges += 1;
+      return;
+    }
+    window.location.assign(surprise.link.url);
+  });
+}
+
+const acceptedAnswers = new Set(surprise.answers.map(normalizeAnswer).filter(Boolean));
+const puzzle = byId("puzzle");
+const answer = byId("answer");
+const feedback = byId("feedback");
+answer.addEventListener("input", () => answer.removeAttribute("aria-invalid"));
+puzzle.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!acceptedAnswers.has(normalizeAnswer(answer.value))) {
+    answer.setAttribute("aria-invalid", "true");
+    feedback.textContent = ui.tryAgain;
+    answer.focus();
+    return;
+  }
+  puzzle.hidden = true;
+  gift.hidden = false;
+  gift.focus();
+});
+</script>
+</body>
+</html>
